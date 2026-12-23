@@ -107,9 +107,9 @@ runs:
           --github-output "$GITHUB_OUTPUT"
           --github-summary "$GITHUB_STEP_SUMMARY"
         )
-        if [ "${RW_ONLY_NEW:-true}" = "false" ]; then
-          args+=(--no-only-new)
-        else
-          args+=(--only-new)
-        fi
+        case "${RW_ONLY_NEW:-true}" in
+          true|TRUE|True|1|yes|YES) args+=(--only-new) ;;
+          false|FALSE|False|0|no|NO) args+=(--no-only-new) ;;
+          *) echo "only_new must be true or false" >&2; exit 2 ;;
+        esac
         python3 "${{ github.action_path }}/scripts/railwatch_change_alerts.py" "${args[@]}"

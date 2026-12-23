@@ -734,7 +734,10 @@ class ActionBundleTests(unittest.TestCase):
 
         license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
         self.assertIn("MIT License", license_text)
-        self.assertIn("CC BY 4.0", license_text)
+        self.assertNotIn("CC BY 4.0", license_text)
+        notice = (ROOT / "NOTICE").read_text(encoding="utf-8")
+        self.assertIn("CC BY 4.0", notice)
+        self.assertIn("https://alerts.listingrail.com/", notice)
 
         llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
         self.assertIn("railwatch-change-monitor-action@v1.0.0", llms)

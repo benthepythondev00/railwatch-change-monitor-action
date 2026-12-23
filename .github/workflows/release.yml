@@ -1,0 +1,26 @@
+name: Release CI
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run release tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Check tag and action metadata
+        run: |
+          test "${GITHUB_REF_NAME#v}" != "$GITHUB_REF_NAME"
+          grep -q '^name: "RailWatch Change Monitor: Field-Level Diff Alerts"$' action.yml
+          test -f scripts/railwatch_change_alerts.py
+          test ! -f action.yaml
+          python3 -m compileall -q scripts tests

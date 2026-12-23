@@ -1,0 +1,80 @@
+{
+  "source": "RailWatch by Listingrail",
+  "source_url": "https://alerts.listingrail.com/",
+  "attribution": "Powered by RailWatch by Listingrail: https://alerts.listingrail.com/",
+  "license": "CC BY 4.0 (Creative Commons Attribution 4.0 International)",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "generated_at": "2026-12-23T12:50:37Z",
+  "verticals": [
+    "best-buy-open-box-drops"
+  ],
+  "filters": {
+    "change_types": [],
+    "min_delta_pct": 0.0,
+    "keyword": ""
+  },
+  "matched": 4,
+  "count": 4,
+  "rows": [
+    {
+      "detected_at": "2026-11-24T10:10:00Z",
+      "change_type": "open_box_arrival",
+      "identity": "sku:6602741:ob:Excellent",
+      "title": "Apple MacBook Pro 14\" M4 Pro (24GB / 1TB) — Open-Box Excellent",
+      "previous_value": 1999.99,
+      "current_value": 1549.99,
+      "delta_amount": -450.0,
+      "delta_pct": -22.5,
+      "currency": "USD",
+      "details": "SKU 6602741 · Open-Box Excellent · Save $450.00 vs $1,999.99 MSRP",
+      "source_url": "https://www.bestbuy.com/site/6602741.p",
+      "dataset_id": "best-buy-open-box-drops",
+      "dedupe_key": "best-buy-open-box-drops:sku:6602741:ob:Excellent"
+    },
+    {
+      "detected_at": "2026-11-24T09:55:00Z",
+      "change_type": "price_drop",
+      "identity": "sku:6578912:ob:Good",
+      "title": "LG 42\" Class C4 OLED evo 4K Smart TV — Open-Box Good",
+      "previous_value": 899.99,
+      "current_value": 724.99,
+      "delta_amount": -175.0,
+      "delta_pct": -19.44,
+      "currency": "USD",
+      "details": "SKU 6578912 · Open-Box Good · Clearance markdown",
+      "source_url": "https://www.bestbuy.com/site/6578912.p",
+      "dataset_id": "best-buy-open-box-drops",
+      "dedupe_key": "best-buy-open-box-drops:sku:6578912:ob:Good"
+    },
+    {
+      "detected_at": "2026-11-24T09:40:00Z",
+      "change_type": "restock",
+      "identity": "sku:6614209",
+      "title": "NVIDIA GeForce RTX 5080 16GB Founders Edition — New",
+      "previous_value": 999.99,
+      "current_value": 999.99,
+      "delta_amount": 0.0,
+      "delta_pct": 0.0,
+      "currency": "USD",
+      "details": "SKU 6614209 · Status: Out of Stock → In Stock · MSRP $999.99",
+      "source_url": "https://www.bestbuy.com/site/6614209.p",
+      "dataset_id": "best-buy-open-box-drops",
+      "dedupe_key": "best-buy-open-box-drops:sku:6614209"
+    },
+    {
+      "detected_at": "2026-11-24T09:15:00Z",
+      "change_type": "price_drop",
+      "identity": "sku:6583104:ob:Fair",
+      "title": "Sony WH-1000XM5 Wireless Noise-Canceling Headphones — Open-Box Fair",
+      "previous_value": 279.99,
+      "current_value": 219.99,
+      "delta_amount": -60.0,
+      "delta_pct": -21.43,
+      "currency": "USD",
+      "details": "SKU 6583104 · Open-Box Fair · 45% under $399.99 retail",
+      "source_url": "https://www.bestbuy.com/site/6583104.p",
+      "dataset_id": "best-buy-open-box-drops",
+      "dedupe_key": "best-buy-open-box-drops:sku:6583104:ob:Fair"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+name: "RailWatch Change Monitor: Field-Level Diff Alerts"
+description: Fetch structured RailWatch change diffs (rent drops, Best Buy Open-Box, 1688 price cuts, jobs and stock signals) as JSON, CSV and a Slack-ready digest. Free, no API key.
+author: benthepythondev
+branding:
+  icon: activity
+  color: orange
+inputs:
+  vertical:
+    description: Dataset slug to fetch, or all. Examples real-estate-rent-drops, best-buy-open-box-drops, 1688-image-search-saas, yahoo-finance-alerts, reddit-alerts, tech-hiring-stack-alerts, cars-com-alerts, airbnb-search-saas, aliexpress-product-saas, managed-data-feed-saas or all.
+    required: false
+    default: real-estate-rent-drops
+  change_types:
+    description: Comma-separated change types to keep, such as price_drop,new_listing,restock,open_box_arrival,tech_added,new_job,analyst_update,volume_spike. Empty keeps every type.
+    required: false
+    default: ""
+  min_delta_pct:
+    description: Minimum absolute change percentage to keep, such as 5 for a 5 percent move. 0 disables the percentage filter.
+    required: false
+    default: "0"
+  keyword:
+    description: Case-insensitive keyword matched against title, details, identity, source URL and supplier name. Empty disables it.
+    required: false
+    default: ""
+  limit:
+    description: Maximum rows saved per run, between 1 and 500. Newest rows are kept first.
+    required: false
+    default: "50"
+  only_new:
+    description: Set true to drop rows already recorded in state_path within dedupe_days across scheduled runs.
+    required: false
+    default: "true"
+  state_path:
+    description: JSON file holding seen row keys and timestamps for duplicate prevention across runs.
+    required: false
+    default: railwatch-seen.json
+  dedupe_days:
+    description: Days a seen row key stays suppressed before it may alert again, between 1 and 3650.
+    required: false
+    default: "30"
+  output_path:
+    description: File path for the JSON object of matching RailWatch change rows and metadata.
+    required: false
+    default: railwatch-diffs.json
+  csv_path:
+    description: File path for the flat CSV of matching rows with named before and after columns.
+    required: false
+    default: railwatch-diffs.csv
+  base_url:
+    description: RailWatch origin URL. Change only for a self-hosted RailWatch instance or a test mirror.
+    required: false
+    default: https://alerts.listingrail.com
+outputs:
+  count:
+    description: Rows saved after filters and dedupe.
+    value: ${{ steps.run.outputs.count }}
+  matched:
+    description: Rows that matched the filters before dedupe.
+    value: ${{ steps.run.outputs.matched }}
+  digest:
+    description: Plain-text digest of the saved rows, ready for Slack, Telegram, email or a pull request comment.
+    value: ${{ steps.run.outputs.digest }}
+  output_path:
+    description: Path of the written JSON output file.
+    value: ${{ steps.run.outputs.output_path }}
+  csv_path:
+    description: Path of the written CSV output file.
+    value: ${{ steps.run.outputs.csv_path }}
+  state_path:
+    description: Path of the dedupe state file updated by this run.
+    value: ${{ steps.run.outputs.state_path }}
+  verticals:
+    description: Comma-separated dataset slugs fetched by this run.
+    value: ${{ steps.run.outputs.verticals }}
+  attribution:
+    description: Source credit required by the CC BY 4.0 license for the sample data.
+    value: ${{ steps.run.outputs.attribution }}
+runs:
+  using: composite
+  steps:
+    - id: run
+      shell: bash
+      env:
+        RW_BASE_URL: ${{ inputs.base_url }}
+        RW_VERTICAL: ${{ inputs.vertical }}
+        RW_CHANGE_TYPES: ${{ inputs.change_types }}
+        RW_MIN_DELTA_PCT: ${{ inputs.min_delta_pct }}
+        RW_KEYWORD: ${{ inputs.keyword }}
+        RW_LIMIT: ${{ inputs.limit }}
+        RW_ONLY_NEW: ${{ inputs.only_new }}
+        RW_STATE_PATH: ${{ inputs.state_path }}
+        RW_DEDUPE_DAYS: ${{ inputs.dedupe_days }}
+        RW_OUTPUT_PATH: ${{ inputs.output_path }}
+        RW_CSV_PATH: ${{ inputs.csv_path }}
+      run: |
+        set -euo pipefail
+        args=(
+          --vertical "$RW_VERTICAL"
+          --change-types "$RW_CHANGE_TYPES"
+          --min-delta-pct "$RW_MIN_DELTA_PCT"
+          --keyword "$RW_KEYWORD"
+          --limit "$RW_LIMIT"
+          --state-path "$RW_STATE_PATH"
+          --dedupe-days "$RW_DEDUPE_DAYS"
+          --output "$RW_OUTPUT_PATH"
+          --csv-output "$RW_CSV_PATH"
+          --base-url "$RW_BASE_URL"
+          --github-output "$GITHUB_OUTPUT"
+          --github-summary "$GITHUB_STEP_SUMMARY"
+        )
+        if [ "${RW_ONLY_NEW:-true}" = "false" ]; then
+          args+=(--no-only-new)
+        else
+          args+=(--only-new)
+        fi
+        python3 "${{ github.action_path }}/scripts/railwatch_change_alerts.py" "${args[@]}"

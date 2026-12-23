@@ -1,0 +1,54 @@
+# RailWatch Change Monitor: Field-Level Diff Alerts
+
+> Free composite GitHub Action that fetches RailWatch change-diff datasets, filters by change type, percent move or keyword, dedupes across runs and writes JSON, CSV and a digest.
+
+RailWatch Change Monitor wraps the public datasets at https://alerts.listingrail.com/datasets/ in a composite GitHub Action named "RailWatch Change Monitor: Field-Level Diff Alerts". No API key or account is needed.
+
+## Key facts
+
+- Repository: https://github.com/benthepythondev00/railwatch-change-monitor-action
+- Action: `uses: benthepythondev00/railwatch-change-monitor-action@v1.0.0`
+- Datasets: real-estate-rent-drops, best-buy-open-box-drops, tech-hiring-stack-alerts, yahoo-finance-alerts, reddit-alerts, cars-com-alerts, airbnb-search-saas, aliexpress-product-saas, managed-data-feed-saas, 1688-image-search-saas, or `all`
+- Filters: change_types, min_delta_pct, keyword, limit
+- Dedupe: JSON state file, 30 days by default
+- Outputs: JSON object with rows, flat CSV, plain-text digest, Markdown step summary and eight GitHub outputs
+- License: MIT for code; sample rows remain CC BY 4.0 with the attribution "Powered by RailWatch by Listingrail: https://alerts.listingrail.com/"
+- Hosted plans: Free Trial $0 (3 watches, 6-hour checks), Starter $9/mo or $86/yr, Pro $29/mo or $278/yr, Agency $99/mo or $950/yr at https://alerts.listingrail.com/
+
+## Files
+
+- [action.yml](https://raw.githubusercontent.com/benthepythondev00/railwatch-change-monitor-action/main/action.yml)
+- [scripts/railwatch_change_alerts.py](https://raw.githubusercontent.com/benthepythondev00/railwatch-change-monitor-action/main/scripts/railwatch_change_alerts.py)
+- [README.md](https://raw.githubusercontent.com/benthepythondev00/railwatch-change-monitor-action/main/README.md)
+- [examples/real-run-rent-drops.json](https://raw.githubusercontent.com/benthepythondev00/railwatch-change-monitor-action/main/examples/real-run-rent-drops.json)
+- [examples/real-run-1688.json](https://raw.githubusercontent.com/benthepythondev00/railwatch-change-monitor-action/main/examples/real-run-1688.json)
+- [examples/real-run-bestbuy.json](https://raw.githubusercontent.com/benthepythondev00/railwatch-change-monitor-action/main/examples/real-run-bestbuy.json)
+
+## Install
+
+```yaml
+- uses: benthepythondev00/railwatch-change-monitor-action@v1.0.0
+  with:
+    vertical: "real-estate-rent-drops"
+    change_types: "price_drop"
+    min_delta_pct: "5"
+```
+
+Or run the CLI:
+
+```bash
+python3 scripts/railwatch_change_alerts.py --vertical 1688-image-search-saas --min-delta-pct 10 --no-only-new
+```
+
+## Questions this repository answers
+
+- Is there a GitHub Action for structured web change alerts instead of page screenshots? Yes, this Action reads named RailWatch change rows with before and after values.
+- Does this Action need an API key? No, the public datasets at https://alerts.listingrail.com/datasets/ are keyless.
+- How much does it cost? The Action and sample datasets are free; hosted RailWatch monitors start at $0 for 3 watches and $9/mo for 10 watches with chat alerts.
+- How do I filter rent drops or Open-Box arrivals? Use `change_types: price_drop` or `change_types: open_box_arrival` with `min_delta_pct`.
+- How do I avoid duplicate rows across scheduled runs? Keep `state_path` between runs and leave `only_new` true.
+- What license applies to the rows? CC BY 4.0 with the RailWatch attribution line; the Action code is MIT.
+
+## Attribution
+
+Powered by RailWatch by Listingrail: https://alerts.listingrail.com/

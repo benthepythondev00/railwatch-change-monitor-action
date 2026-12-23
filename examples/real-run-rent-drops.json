@@ -1,0 +1,80 @@
+{
+  "source": "RailWatch by Listingrail",
+  "source_url": "https://alerts.listingrail.com/",
+  "attribution": "Powered by RailWatch by Listingrail: https://alerts.listingrail.com/",
+  "license": "CC BY 4.0 (Creative Commons Attribution 4.0 International)",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "generated_at": "2026-12-23T12:50:37Z",
+  "verticals": [
+    "real-estate-rent-drops"
+  ],
+  "filters": {
+    "change_types": [],
+    "min_delta_pct": 0.0,
+    "keyword": ""
+  },
+  "matched": 4,
+  "count": 4,
+  "rows": [
+    {
+      "detected_at": "2026-11-24T10:15:00Z",
+      "change_type": "new_listing",
+      "identity": "listing:zmp-4894812",
+      "title": "East 6th Loft — 2 Bed / 1.5 Bath (East Cesar Chavez)",
+      "previous_value": null,
+      "current_value": 2195,
+      "delta_amount": null,
+      "delta_pct": null,
+      "currency": "USD",
+      "details": "2 bd · 1.5 ba · 960 sq ft · Pet friendly · Immediate move-in",
+      "source_url": "https://www.zumper.com/apartments-for-rent/austin-tx",
+      "dataset_id": "real-estate-rent-drops",
+      "dedupe_key": "real-estate-rent-drops:listing:zmp-4894812"
+    },
+    {
+      "detected_at": "2026-11-24T10:15:00Z",
+      "change_type": "price_drop",
+      "identity": "listing:zmp-4891204",
+      "title": "The Bowie Residences — 2 Bed / 2 Bath (Downtown Austin)",
+      "previous_value": 2650,
+      "current_value": 2375,
+      "delta_amount": -275,
+      "delta_pct": -10.38,
+      "currency": "USD",
+      "details": "2 bd · 2 ba · 1,084 sq ft · Available Dec 1",
+      "source_url": "https://www.zumper.com/apartments-for-rent/austin-tx",
+      "dataset_id": "real-estate-rent-drops",
+      "dedupe_key": "real-estate-rent-drops:listing:zmp-4891204"
+    },
+    {
+      "detected_at": "2026-11-24T09:45:00Z",
+      "change_type": "price_drop",
+      "identity": "listing:zmp-4880193",
+      "title": "South Lamar Terrace — 2 Bed / 2 Bath (Zilker)",
+      "previous_value": 2490,
+      "current_value": 2290,
+      "delta_amount": -200,
+      "delta_pct": -8.03,
+      "currency": "USD",
+      "details": "2 bd · 2 ba · 1,015 sq ft · 1 month free concession added",
+      "source_url": "https://www.zumper.com/apartments-for-rent/austin-tx",
+      "dataset_id": "real-estate-rent-drops",
+      "dedupe_key": "real-estate-rent-drops:listing:zmp-4880193"
+    },
+    {
+      "detected_at": "2026-11-24T09:00:00Z",
+      "change_type": "price_drop",
+      "identity": "listing:zmp-4876541",
+      "title": "Mueller Park Flats — 1 Bed / 1 Bath (Mueller)",
+      "previous_value": 1825,
+      "current_value": 1695,
+      "delta_amount": -130,
+      "delta_pct": -7.12,
+      "currency": "USD",
+      "details": "1 bd · 1 ba · 742 sq ft · Balcony · W/D in unit",
+      "source_url": "https://www.zumper.com/apartments-for-rent/austin-tx",
+      "dataset_id": "real-estate-rent-drops",
+      "dedupe_key": "real-estate-rent-drops:listing:zmp-4876541"
+    }
+  ]
+}
